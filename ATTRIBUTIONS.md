@@ -29,9 +29,10 @@ generated personas, check out the upstream repos directly:
 | `openmotion` | [nexu-io/openmotion](https://github.com/nexu-io/openmotion) | Apache-2.0 |
 | `last30days` | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | MIT |
 | `godogen` | [htdt/godogen](https://github.com/htdt/godogen) | MIT |
+| `archify` | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 (see its NOTICE and third-party notices) |
 
 Licenses were verified against the `LICENSE` files present in each clone
-(2026-10-04; the last five rows 2026-12-01). Re-verify with `./install.sh update` if you add or swap
+(2026-10-04; the last six rows 2026-12-01/02). Re-verify with `./install.sh update` if you add or swap
 repos. All current dependencies are permissive (MIT / Apache-2.0); none
 are copyleft. If a future manifest entry brings a copyleft or unlicensed
 repo, stop and read its terms before installing — an entry with **no

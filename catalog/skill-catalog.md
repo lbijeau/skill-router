@@ -245,3 +245,8 @@ governs its own material.
 
 - asset-gen: Generate assets for a game, a video or any other project: images, transparent sprites and animated GIF sprites (GPT-Image-2.6, batched at half price), textured GLB models, rigged humanoids with generated moves and lip-synced speech, sound… — ~/repositories/skill-router/skills/godogen/skills/asset-gen/SKILL.md
 - engine-guide: Building on Godot 4 (C# or GDScript), Bevy, Babylon.js, three.js or HTML: which to choose, installing its toolchain, the project sketch, build commands, headless capture to screenshots and video, and the traps that fail silently. — ~/repositories/skill-router/skills/godogen/skills/engine-guide/SKILL.md
+
+## archify
+
+- archify: Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. — ~/repositories/skill-router/skills/archify/archify/SKILL.md
+- archify-pr: Explain git branch changes, diffs, and GitHub pull requests or GitLab merge requests with visual architecture, workflow, sequence, ERD, or lifecycle walkthroughs. — ~/repositories/skill-router/skills/archify/archify-pr/SKILL.md
