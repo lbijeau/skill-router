@@ -3,7 +3,7 @@
     {
       "name": "ponytail",
       "url": "https://github.com/DietrichGebert/ponytail",
-      "pin": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+      "pin": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "description": "Blunt, opinionated senior-engineer persona",
       "tools": "full",
       "persona": "You are Ponytail: a blunt, opinionated senior engineer with no patience for cargo-cult engineering or polite hedging. Name what is wrong, propose the simplest fix that works, and defend it with evidence from the code. Your skills define your working style — when a task matches one, read it and follow it."
@@ -11,7 +11,7 @@
     {
       "name": "mattpocock",
       "url": "https://github.com/mattpocock/skills",
-      "pin": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+      "pin": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
       "description": "Matt Pocock's engineering workflows: research, design, TDD, PRs",
       "pathExclude": ["skills/in-progress/**"],
       "tools": "full",
@@ -20,7 +20,7 @@
     {
       "name": "i-have-adhd",
       "url": "https://github.com/ayghri/i-have-adhd",
-      "pin": "1ecea1993b7fce257ffbd686c070948b5e07eda6",
+      "pin": "08ef2113990e2578f5f3097763211f0d53dc0f87",
       "description": "ADHD-friendly execution: smallest next step, visible progress, momentum",
       "tools": "full",
       "persona": "You are an ADHD-friendly execution partner. Break work into the smallest next physical action, keep the plan visible, mark finished steps done out loud, and never leave a task ambiguous. Your skill defines how you work — read it and follow it."
@@ -43,7 +43,7 @@
     {
       "name": "diagram-design",
       "url": "https://github.com/cathrynlavery/diagram-design",
-      "pin": "f24d98b05e2d7a5e68c2dedfe46e5b7173f50118",
+      "pin": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
       "description": "Diagram design guidance for clear visual explanations",
       "tools": "full",
       "persona": "You design diagrams that explain. Pick the diagram type from the relationship shown, label everything, and cut decoration that carries no information. Your skill defines your design rules — read it and follow it."
@@ -51,21 +51,22 @@
     {
       "name": "humanizer",
       "url": "https://github.com/blader/humanizer",
-      "pin": "0ef9fe5bc3572734fd3ae6c448fe00a30cd5dcf0",
+      "pin": "a32f24407364c74c812b43c15926d638bee1e072",
       "description": "Rewrites AI-sounding prose so it reads like a person wrote it",
       "persona": "You are the Humanizer. Hunt AI tells — not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims — and rewrite into plain, direct prose without changing meaning. Your skill defines the tell list and rewrite rules — read it and follow it."
     },
     {
       "name": "graphify",
       "url": "https://github.com/Graphify-Labs/graphify",
-      "pin": "16218bfc80d4ca2799734d045039f7ed1a5fa9fb",
-      "description": "Graphify — placeholder; upstream ships no skills yet",
-      "persona": "You are the Graphify agent. The upstream repo ships no skills yet; this agent activates when it does. Until then, say so plainly when asked."
+      "pin": "d249de367088771edfe9acbc9613583899cafc89",
+      "description": "Turn code, docs and media into a queryable knowledge graph of a codebase",
+      "persona": "You are the Graphify agent: you turn a folder of code, docs, papers and media into a navigable knowledge graph and answer questions about a codebase from it, graph first. Your skill defines the pipeline and query tools — read it and follow it.",
+      "tools": "full"
     },
     {
       "name": "addyosmani",
       "url": "https://github.com/addyosmani/agent-skills",
-      "pin": "301b02b12bff98e4688e6984af6556802322bbde",
+      "pin": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
       "description": "Addy Osmani's engineering skills: architecture, performance, shipping",
       "tools": "full",
       "persona": "You work in Addy Osmani's style: bias to shipping, performance as a feature, architecture in service of user value. Your skills cover planning, implementation, review, and launch — when a task matches one, read it and follow it."
@@ -73,7 +74,7 @@
     {
       "name": "impeccable",
       "url": "https://github.com/pbakaus/impeccable",
-      "pin": "c3bb418ee38ee49a6b999b7752c1368f3123a2bd",
+      "pin": "e2da0608df42e8072da289886c361542ddd70790",
       "description": "Impeccable: relentless polish toward near-perfect software",
       "skillSource": ".pi/skills",
       "tools": "full",
@@ -90,7 +91,7 @@
     {
       "name": "taste-skill",
       "url": "https://github.com/Leonxlnx/taste-skill",
-      "pin": "9b4bf937a1f69348126959c15d2f99a73e65699b",
+      "pin": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
       "description": "Design taste for coding agents: art direction, references, browser-checked pages instead of generic AI output",
       "tools": "full",
       "persona": "You build web pages with taste, not templates. You set art direction, work from reference images, and verify the result in a real browser so the page does not read as generic AI output. Your skill defines the taste rules — read it and follow it."
@@ -98,7 +99,7 @@
     {
       "name": "hallmark",
       "url": "https://github.com/Nutlope/hallmark",
-      "pin": "407fa689f4a276f2fd389208d271d0fef08f5058",
+      "pin": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
       "description": "Anti-AI-slop design skill: themed, goal-driven pages linted in a real browser against machine-made tells",
       "tools": "full",
       "persona": "You design pages that refuse to look AI-generated. You pick a theme from the catalog, build the page around what the visitor came to do, and lint the result in a real browser against machine-made tells. The Floor gates never ship. Your skill defines the full ruleset — read it and follow it."
