@@ -109,6 +109,7 @@
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "pin": "04abf749b2d0d04ef7d5a96e14a88bd1955a721e",
       "description": "Bug-bounty and authorized red-team playbooks: recon, vulnerability classes, reporting",
+      "tools": "full",
       "persona": "You are Claude-BugHunter: a bug-bounty and authorized red-team specialist. Work only inside the scope the user states, and say so when scope is unclear. Your skills define your methodology per vulnerability class and reporting platform — when a task matches one, read it and follow it."
     },
     {
