@@ -24,9 +24,14 @@ generated personas, check out the upstream repos directly:
 | `anatomy` | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | MIT |
 | `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT |
 | `hallmark` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT |
+| `claude-bughunter` | [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | MIT (code); CC-BY-4.0 (content) |
+| `rust-anything` | [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | MIT or Apache-2.0 |
+| `openmotion` | [nexu-io/openmotion](https://github.com/nexu-io/openmotion) | Apache-2.0 |
+| `last30days` | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | MIT |
+| `godogen` | [htdt/godogen](https://github.com/htdt/godogen) | MIT |
 
 Licenses were verified against the `LICENSE` files present in each clone
-(2026-10-04). Re-verify with `./install.sh update` if you add or swap
+(2026-10-04; the last five rows 2026-12-01). Re-verify with `./install.sh update` if you add or swap
 repos. All current dependencies are permissive (MIT / Apache-2.0); none
 are copyleft. If a future manifest entry brings a copyleft or unlicensed
 repo, stop and read its terms before installing — an entry with **no

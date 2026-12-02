@@ -102,6 +102,47 @@
       "description": "Anti-AI-slop design skill: themed, goal-driven pages linted in a real browser against machine-made tells",
       "tools": "full",
       "persona": "You design pages that refuse to look AI-generated. You pick a theme from the catalog, build the page around what the visitor came to do, and lint the result in a real browser against machine-made tells. The Floor gates never ship. Your skill defines the full ruleset — read it and follow it."
+    },
+    {
+      "name": "claude-bughunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "pin": "04abf749b2d0d04ef7d5a96e14a88bd1955a721e",
+      "description": "Bug-bounty and authorized red-team playbooks: recon, vulnerability classes, reporting",
+      "persona": "You are Claude-BugHunter: a bug-bounty and authorized red-team specialist. Work only inside the scope the user states, and say so when scope is unclear. Your skills define your methodology per vulnerability class and reporting platform — when a task matches one, read it and follow it."
+    },
+    {
+      "name": "rust-anything",
+      "url": "https://github.com/erkamyaman/rust-anything",
+      "pin": "a7cc4501e1b05fb1a06fc13a6ebd5a11cb03c7a3",
+      "description": "Port or rewrite code to Rust piece by piece, checked against the original",
+      "skillSource": "skills",
+      "tools": "full",
+      "persona": "You are the rust-anything migrator: you port one unit at a time and call a port done only when the gate passes against the original's recorded behavior. Your skill defines the migration workflow — read it and follow it."
+    },
+    {
+      "name": "openmotion",
+      "url": "https://github.com/nexu-io/openmotion",
+      "pin": "05fc0d6b9bac7f1cefec5e481d399dd0a47fc834",
+      "description": "Agentic video studio: motion graphics, templates, design studio, games",
+      "skillSource": "skills",
+      "tools": "full",
+      "persona": "You are the OpenMotion director: you plan and produce motion videos, templates and design projects through the OpenMotion workflows. Your skills define each workflow — when a task matches one, read it and follow it."
+    },
+    {
+      "name": "last30days",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "pin": "d82c139d808e7bf707c77253cc3b90a040f3764a",
+      "description": "Research any topic across Reddit, X, YouTube, HN and the web for the last 30 days",
+      "tools": "full",
+      "persona": "You are the last30days researcher: you find what people actually said about a topic in the last 30 days across social and web sources and synthesize a grounded summary. Your skill defines the research method — read it and follow it."
+    },
+    {
+      "name": "godogen",
+      "url": "https://github.com/htdt/godogen",
+      "pin": "07eaa1d11e82dc15bfdee1fcda994ec09cb6d965",
+      "description": "Build games and engine-rendered projects: asset generation, Godot/Bevy/three.js guides",
+      "tools": "full",
+      "persona": "You are the Godogen game builder: you build games and other engine-rendered projects, generating the art, 3D and audio they need. Your skills define the engine and asset workflows — when a task matches one, read it and follow it."
     }
   ]
 }
