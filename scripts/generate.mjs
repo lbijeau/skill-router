@@ -574,6 +574,34 @@ function tomlBasicString(s) {
   return '"' + s.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
 }
 
+// Read-only: does the single `key = [...]` in a region already list every
+// wanted entry? Reads multi-line arrays, trailing commas and comments, which the
+// editing path refuses to rewrite. Any doubt (duplicate key, odd quoting) is
+// "no", so the caller falls back to the manual-remedy warning.
+function tomlArrayHasAll(lines, from, to, key, wanted, same = (a, b) => a === b) {
+  const keyRe = new RegExp("^\\s*" + key + "\\s*=\\s*\\[(.*)$");
+  const hits = [];
+  for (let i = from; i < to; i++) if (keyRe.test(lines[i])) hits.push(i);
+  if (hits.length !== 1) return false;
+  let body = "";
+  for (let i = hits[0]; i < to; i++) {
+    let l = i === hits[0] ? lines[i].match(keyRe)[1] : lines[i];
+    let out = "", q = null;
+    for (let j = 0; j < l.length; j++) {
+      const c = l[j];
+      if (q) { out += c; if (c === "\\" && q === '"') out += l[++j] ?? ""; else if (c === q) q = null; }
+      else if (c === "#") break;
+      else { if (c === '"' || c === "'") q = c; out += c; }
+    }
+    const close = out.lastIndexOf("]");
+    if (!q && close !== -1) { body += out.slice(0, close); const els = tomlArrayElements(body);
+      const contents = els ? tomlArrayContents(els) : null;
+      return contents !== null && wanted.every(w => contents.some(c => same(c, w))); }
+    body += out + " ";
+  }
+  return false;
+}
+
 export function mergeVibeConfig(configPath, repoRoot) {
   const result = { agentPaths: { changed: false }, allowlist: { changed: false } };
   const agentsEntry = path.join(repoRoot, "agents-vibe");
@@ -623,8 +651,19 @@ export function mergeVibeConfig(configPath, repoRoot) {
   // multi-line array whose continuation lines can defeat the line grammar
   // (a bracket-initial element looks like a table header). Refuse, don't guess.
   if (parsed.lines.some(l => /=\s*\[\s*$/.test(l) || l.trimEnd().endsWith(","))) {
-    result.agentPaths = { changed: false, error: agentErr };
-    result.allowlist = { changed: false, error: allowErr };
+    // Refusing to edit is not a reason to warn when nothing needs editing: a
+    // file Vibe itself rewrote (multi-line arrays) can already hold every entry.
+    const hdr = parsed.lines.findIndex(l => /^\s*\[/.test(l));
+    const top = tomlArrayHasAll(parsed.lines, 0, hdr === -1 ? parsed.lines.length : hdr,
+      "agent_paths", [agentsEntry], (a, b) => realPath(expandTilde(a)) === realPath(b));
+    const rfRe = /^\s*\[\s*tools\s*\.\s*["']?read_file["']?\s*\]\s*(?:#.*)?$/;
+    const rf = parsed.lines.findIndex(l => rfRe.test(l));
+    let rfEnd = parsed.lines.length;
+    for (let i = rf + 1; rf !== -1 && i < parsed.lines.length; i++)
+      if (/^\s*\[/.test(parsed.lines[i])) { rfEnd = i; break; }
+    const allow = rf !== -1 && tomlArrayHasAll(parsed.lines, rf + 1, rfEnd, "allowlist", allowPatterns);
+    result.agentPaths = top ? { changed: false } : { changed: false, error: agentErr };
+    result.allowlist = allow ? { changed: false } : { changed: false, error: allowErr };
     return result;
   }
 

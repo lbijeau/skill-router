@@ -1308,6 +1308,37 @@ test("mergeVibeConfig: multi-line array, inline comment, non-array value, duplic
   }
 });
 
+function multilineVibeConfig(root, { agent = true, allowCount = 8 } = {}) {
+  const pats = Array.from({ length: allowCount }, (_, i) => `    "${root}/skills${"/*".repeat(i + 1)}",`);
+  return `enabled_tools = []\nagent_paths = [\n${agent ? `    "${root}/agents-vibe", # mine\n` : ""}]\nskill_paths = [\n    "/x",\n]\n\n[tools.read_file]\npermission = "always"\nallowlist = [\n${pats.join("\n")}\n]\ndenylist = []\n`;
+}
+
+test("mergeVibeConfig: a multi-line file that already holds every entry is untouched and warns nothing", () => {
+  const root = tmp(); const sp = path.join(root, "config.toml");
+  const before = multilineVibeConfig(root);
+  w(root, "config.toml", before);
+  const r = gen.mergeVibeConfig(sp, root);
+  eq(r.agentPaths.changed, false); eq(r.agentPaths.error, undefined);
+  eq(r.allowlist.changed, false); eq(r.allowlist.error, undefined);
+  eq(fs.readFileSync(sp, "utf8"), before);
+  eq(fs.existsSync(sp + ".bak"), false);
+  clean(root);
+});
+
+test("mergeVibeConfig: a multi-line file missing an entry still bails with the remedy", () => {
+  for (const opts of [{ agent: false }, { allowCount: 7 }]) {
+    const root = tmp(); const sp = path.join(root, "config.toml");
+    const before = multilineVibeConfig(root, opts);
+    w(root, "config.toml", before);
+    const r = gen.mergeVibeConfig(sp, root);
+    eq(fs.readFileSync(sp, "utf8"), before);
+    eq(fs.existsSync(sp + ".bak"), false);
+    eq(opts.agent === false ? /agent_paths unmergeable/.test(r.agentPaths.error) : r.agentPaths.error === undefined, true);
+    eq(opts.allowCount === 7 ? /allowlist unmergeable/.test(r.allowlist.error) : r.allowlist.error === undefined, true);
+    clean(root);
+  }
+});
+
 test("mergeVibeConfig: any triple-quote string in the file forces safe-bail", () => {
   const root = tmp(); const sp = path.join(root, "config.toml");
   const before = 'instructions = """\nagent_paths = ["/fake"]\n"""\n';
@@ -1473,7 +1504,9 @@ test("mergeVibeConfig: unclosed array opener anywhere forces safe-bail", () => {
     eq(r.allowlist.changed, false, String(withPaths));
     eq(fs.readFileSync(sp, "utf8"), before);
     eq(fs.existsSync(sp + ".bak"), false, String(withPaths));
-    eq(r.agentPaths.error.includes(`add "${root}/agents-vibe" to the agent_paths`), true, String(withPaths));
+    // An entry that is already present needs no remedy, even if the file is otherwise unmergeable.
+    if (withPaths) eq(r.agentPaths.error, undefined);
+    else eq(r.agentPaths.error.includes(`add "${root}/agents-vibe" to the agent_paths`), true);
     eq(r.allowlist.error.includes(`add the depth patterns "${root}/skills/*"`), true, String(withPaths));
     clean(root);
   }
