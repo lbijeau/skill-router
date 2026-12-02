@@ -78,7 +78,7 @@ governs its own material.
 
 ## diagram-design
 
-- diagram-design: Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, timeline, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart,… — ~/repositories/skill-router/skills/diagram-design/skills/diagram-design/SKILL.md
+- diagram-design: Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested,… — ~/repositories/skill-router/skills/diagram-design/skills/diagram-design/SKILL.md
 
 ## humanizer
 
@@ -86,10 +86,11 @@ governs its own material.
 
 ## graphify
 
-(no skills yet)
+- graphify: Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as a graphify query first. — ~/repositories/skill-router/skills/graphify/skills/graphify/SKILL.md
 
 ## addyosmani
 
+- accessibility-engineering: Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. — ~/repositories/skill-router/skills/addyosmani/skills/accessibility-engineering/SKILL.md
 - api-and-interface-design: Guides stable API and interface design. — ~/repositories/skill-router/skills/addyosmani/skills/api-and-interface-design/SKILL.md
 - browser-testing-with-devtools: Tests in real browsers via Chrome DevTools MCP. — ~/repositories/skill-router/skills/addyosmani/skills/browser-testing-with-devtools/SKILL.md
 - ci-cd-and-automation: Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies. — ~/repositories/skill-router/skills/addyosmani/skills/ci-cd-and-automation/SKILL.md
@@ -99,7 +100,7 @@ governs its own material.
 - context-engineering: Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and context for a project. — ~/repositories/skill-router/skills/addyosmani/skills/context-engineering/SKILL.md
 - debugging-and-error-recovery: Guides systematic root-cause debugging. — ~/repositories/skill-router/skills/addyosmani/skills/debugging-and-error-recovery/SKILL.md
 - deprecation-and-migration: Manages deprecation and migration. — ~/repositories/skill-router/skills/addyosmani/skills/deprecation-and-migration/SKILL.md
-- documentation-and-adrs: Records decisions and documentation. — ~/repositories/skill-router/skills/addyosmani/skills/documentation-and-adrs/SKILL.md
+- documentation-and-adrs: Records decisions and documentation, and detects when documentation has drifted from the code it describes. — ~/repositories/skill-router/skills/addyosmani/skills/documentation-and-adrs/SKILL.md
 - doubt-driven-development: Subjects every non-trivial decision to a fresh-context adversarial review before it stands. — ~/repositories/skill-router/skills/addyosmani/skills/doubt-driven-development/SKILL.md
 - frontend-ui-engineering: Builds production-quality, accessible, responsive user-facing UIs. — ~/repositories/skill-router/skills/addyosmani/skills/frontend-ui-engineering/SKILL.md
 - git-workflow-and-versioning: Structures git workflow practices. — ~/repositories/skill-router/skills/addyosmani/skills/git-workflow-and-versioning/SKILL.md
@@ -126,7 +127,7 @@ governs its own material.
 
 ## taste-skill
 
-- design-taste-frontend: tasteskill 2.5.0, the anti-slop frontend skill. — ~/repositories/skill-router/skills/taste-skill/skills/taste-skill/SKILL.md
+- design-taste-frontend: tasteskill 2.5.1, the anti-slop frontend skill. — ~/repositories/skill-router/skills/taste-skill/skills/taste-skill/SKILL.md
 
 ## hallmark
 
