@@ -74,7 +74,10 @@ Then:
   never commit them, and `install`/`update` print a reminder whenever a local
   entry generates one.
 - Each repo is cloned into `skills/<name>/` (gitignored, never committed):
-  pinned entries clone full history and check out the pinned commit;
+  pinned entries clone full history and check out the pinned commit (some
+  repos are large — `archify` takes about 2 GB, so its first clone is slow;
+  its skill also checks online for a newer version when it delivers a
+  diagram, which `ARCHIFY_UPDATE_CHECK_DISABLED=1` turns off);
   unpinned entries shallow-clone and `update` pulls `--ff-only`.
 - See the generation fan-out diagram in
   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#pipeline) for how one
@@ -112,8 +115,9 @@ Then:
   component-strict pathlib rules: a single `skills/**` matches nothing.)
   Config edits are line-wise with a `.bak` backup; forms the generator
   cannot merge safely (multi-line arrays, multi-line strings,
-  unrecognized table variants) are skipped with the exact manual remedy
-  printed. Run `/reload` (or restart Vibe) after installing; note that
+  unrecognized table variants) are never edited: if every needed entry is
+  already there (multi-line arrays are read for this check) nothing is
+  reported, otherwise the exact manual remedy is printed. Run `/reload` (or restart Vibe) after installing; note that
   `enabled_agents` / `disabled_agents` config filters override discovery.
 - The same run generates **Claude Code** agents into `agents-claude/`
   (committed): one markdown file per repo with frontmatter `name`,

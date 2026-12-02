@@ -33,8 +33,9 @@ generated personas, check out the upstream repos directly:
 
 Licenses were verified against the `LICENSE` files present in each clone
 (2026-10-04; the last six rows 2026-12-01/02). Re-verify with `./install.sh update` if you add or swap
-repos. All current dependencies are permissive (MIT / Apache-2.0); none
-are copyleft. If a future manifest entry brings a copyleft or unlicensed
+repos. All current dependencies are permissive (MIT / Apache-2.0, plus
+CC-BY-4.0 for `claude-bughunter`'s content, which requires attribution);
+none are copyleft. If a future manifest entry brings a copyleft or unlicensed
 repo, stop and read its terms before installing — an entry with **no
 license file** means default copyright: fine to clone for personal use,
 but do not redistribute its content.

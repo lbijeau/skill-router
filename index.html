@@ -595,7 +595,7 @@ h2 {
         <p>Each target receives its own generated artifacts; skills are read as files inside the spawned agent, never loaded into your own session. How complete that isolation is differs per tool.</p>
       </div>
       <svg class="isolation-schematic schematic-fade" viewBox="0 0 820 210" width="100%" role="img"
-        aria-label="Diagram: the parent session spawns an agent across a wall; the spawned agent reads skill files on disk through a one-way, read-only channel; the parent session has no direct path to those files.">
+        aria-label="Diagram: the parent session spawns an agent across a wall; the spawned agent reads skill files on disk through a one-way channel, read-only by default; the parent session has no direct path to those files.">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path>
@@ -622,7 +622,7 @@ h2 {
           <text class="dim-label" x="209" y="20" text-anchor="middle" font-size="10">spawns</text>
 
           <line class="flow-line" x1="402" y1="62" x2="556" y2="62" marker-end="url(#arrow)"></line>
-          <rect class="accent" x="440" y="9" width="78" height="15" rx="3"></rect><text x="479" y="20" text-anchor="middle" font-size="10" font-weight="600" letter-spacing="0.04em" fill="var(--board)">READ-ONLY</text>
+          <rect class="accent" x="440" y="9" width="78" height="15" rx="3"></rect><text x="479" y="20" text-anchor="middle" font-size="10" font-weight="600" letter-spacing="0.04em" fill="var(--board)">READ-ONLY*</text>
 
           <path class="flow-line blocked" d="M100,94 C100,170 664,170 664,94"></path>
           <circle cx="209" cy="165" r="7" fill="var(--concourse)" stroke="var(--muted)" stroke-width="1.5"></circle>
@@ -630,18 +630,18 @@ h2 {
           <text class="dim-label" x="382" y="190" text-anchor="middle" font-size="10">no direct access</text>
         </g>
       </svg>
-      <p class="dim-label" style="color: var(--muted); font-size: 0.85rem; margin: -1rem 0 1.5rem; max-width: 42rem;">Same shape on every target: the parent never reads skill files itself — only a walled, spawned agent does, and only one way.</p>
+      <p class="dim-label" style="color: var(--muted); font-size: 0.85rem; margin: -1rem 0 1.5rem; max-width: 42rem;">Same shape on every target: the parent never reads skill files itself — only a walled, spawned agent does. *Read-only is the default, and Claude Code agents always are. Repos marked <code>full</code> (currently most of them) keep the host's normal tools in pi and Vibe, shell and file write included.</p>
       <div class="targets">
         <article class="target">
           <h3>pi</h3>
           <p class="artifact">agents/&lt;name&gt;.md</p>
-          <p class="guarantee">The agent loads exactly its repo's skills — never your catalog — and is tool-restricted to read-only by default.</p>
+          <p class="guarantee">The agent loads exactly its repo's skills — never your catalog — and is tool-restricted to read-only by default; most pinned repos are currently marked <code>full</code>.</p>
           <p>Generated with <code>inheritSkills: false</code>, an explicit <code>skills:</code> list and <code>skillPath: ../skills/&lt;name&gt;</code>. Unless the manifest marks the repo <code>"tools": "full"</code>, it also gets <code>tools: read, grep, find, ls</code> — no shell exec, no file write. Wiring adds <code>subagents.agentScanDirs</code> to your settings, so every agent is spawnable from any project.</p>
         </article>
         <article class="target">
           <h3>Mistral Vibe</h3>
           <p class="artifact">agents-vibe/&lt;name&gt;.toml</p>
-          <p class="guarantee">The subagent cannot load the parent's skill catalog, and is tool-restricted to read-only by default.</p>
+          <p class="guarantee">The subagent cannot load the parent's skill catalog, and is tool-restricted to read-only by default; most pinned repos are currently marked <code>full</code>.</p>
           <p>Each TOML sets <code>agent_type = "subagent"</code> and <code>disabled_tools = ["skill"]</code> — that is the clean room. Unless the manifest marks the repo <code>"tools": "full"</code>, it also gets <code>enabled_tools = ["read_file", "grep"]</code> — no shell exec, no file write. Its skill table uses <code>~</code>-anchored paths, and depth-pattern read allowlist entries auto-approve clone reads from any project.</p>
         </article>
         <article class="target">
